@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a0c0f">
+  <meta name="description" content="Turn any sound into a living cymatic form in your browser.">
+  <title>Cymatica — Sound Made Visible</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css?v=20261117-ten-frequencies">
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#" aria-label="Cymatica home">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>CYMATICA</span>
+    </a>
+    <div class="header-note"><span class="live-dot"></span> AUDIO STAYS ON YOUR DEVICE</div>
+  </header>
+
+  <main>
+    <section class="intro" id="intro">
+      <p class="eyebrow">A SONIC VISUAL INSTRUMENT</p>
+      <h1>Every sound has<br><em>a shape.</em></h1>
+      <p class="lede">Upload a voice, a song, a field recording—or generate a precise tone. Cymatica translates its frequencies into a living geometric form.</p>
+      <div class="intro-actions">
+        <label class="upload-button" for="audio-file"><span>Choose a sound</span><span aria-hidden="true">↗</span></label>
+        <input type="file" id="audio-file" accept="audio/*" hidden>
+        <button class="tone-link" id="tone-link" type="button"><span class="tone-glyph">∿</span> Generate a tone</button>
+        <button class="text-button" id="demo-button" type="button"><span class="play-mini">▶</span> Try the resonant demo</button>
+      </div>
+      <p class="file-hint">MP3, WAV, M4A, OGG · processed locally</p>
+      <div class="intro-orbit" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="orbit orbit-c"></div>
+      </div>
+    </section>
+
+    <section class="studio" id="studio" aria-label="Cymatic visualizer">
+      <div class="studio-topline">
+        <div><p class="eyebrow">LIVE INTERPRETATION</p><h2 id="track-name">Untitled resonance</h2></div>
+        <div class="track-meta"><span id="track-format">—</span><span id="track-duration">00:00</span></div>
+      </div>
+
+      <section class="symbol-composer" id="symbol-composer" aria-labelledby="composer-title">
+        <div class="composer-heading">
+          <p class="panel-label">CYMATIC SCORE</p>
+          <h3 id="composer-title">Compose with shapes.</h3>
+          <p>Each symbol represents one equal-tempered note on this calibrated plate. This is a modern interpretive instrument, not a proven reading of historic carvings.</p>
+        </div>
+        <div class="composer-actions">
+          <button class="composer-add" id="composer-add" type="button">+ Add current note</button>
+          <button class="composer-play" id="composer-play" type="button"><span>▶</span> Play score</button>
+          <button class="composer-clear" id="composer-clear" type="button">Clear</button>
+        </div>
+        <div class="symbol-sequence" id="symbol-sequence" aria-label="Cymatic note sequence"></div>
+        <p class="composer-hint">Choose a note above, add its symbol, then drag the score horizontally to explore it. Select a symbol to hear or edit that note.</p>
+      </section>
+
+      <section class="tone-lab" id="tone-lab" aria-labelledby="tone-lab-title">
+        <div class="tone-heading">
+          <p class="panel-label">TONE GENERATOR</p>
+          <h3 id="tone-lab-title">Find a frequency.</h3>
+          <p>Generate a continuous signal and watch the grains form a frequency-specific map. The status identifies true calculated resonances and interpretive tone maps.</p>
+        </div>
+        <div class="tone-frequency">
+          <div class="generator-switch" role="tablist" aria-label="Generator input">
+            <button class="active" id="tone-mode" data-input-mode="tone" role="tab" aria-selected="true" aria-controls="tone-control">Tone</button>
+            <button id="note-mode" data-input-mode="note" role="tab" aria-selected="false" aria-controls="note-control">Notes</button>
+          </div>
+          <div class="generator-control" id="tone-control" role="tabpanel" aria-labelledby="tone-mode">
+            <label for="tone-frequency">FREQUENCY</label>
+            <div class="frequency-input"><input id="tone-frequency" type="number" min="20" max="8000" step="0.01" value="440" inputmode="decimal"><span>Hz</span></div>
+            <input id="tone-frequency-range" type="range" min="20" max="8000" step="1" value="440" aria-label="Tone frequency">
+          </div>
+          <div class="generator-control note-control" id="note-control" role="tabpanel" aria-labelledby="note-mode" hidden>
+            <label for="note-select">MUSICAL NOTE</label>
+            <div class="note-input"><select id="note-select" aria-label="Musical note"></select><span id="note-frequency">440 Hz</span></div>
+            <small>12-tone equal temperament · A4 = 440 Hz</small>
+          </div>
+        </div>
+        <div class="wave-selector">
+          <span>WAVEFORM</span>
+          <div role="radiogroup" aria-label="Tone waveform">
+            <button class="wave active" data-wave="sine" role="radio" aria-checked="true">Sine</button>
+            <button class="wave" data-wave="triangle" role="radio" aria-checked="false">Triangle</button>
+            <button class="wave" data-wave="square" role="radio" aria-checked="false">Square</button>
+          </div>
+        </div>
+        <div class="note-presets" aria-label="Ten Solfeggio and related frequency presets">
+          <span>SOLFEGGIO + 432 · TRADITIONAL ASSOCIATIONS</span>
+          <button data-frequency="174" aria-label="174 hertz, Foundation: grounding and physical security"><b>174 Hz</b><small>Foundation</small><em>Grounding &amp; physical security</em></button>
+          <button data-frequency="285" aria-label="285 hertz, Cellular: associated with tissue restoration"><b>285 Hz</b><small>Cellular</small><em>Tissue-restoration tradition</em></button>
+          <button data-frequency="396" aria-label="396 hertz, Liberation: releasing guilt and fear"><b>396 Hz</b><small>Liberation</small><em>Releasing guilt &amp; fear</em></button>
+          <button data-frequency="417" aria-label="417 hertz, Undoing: change and clearing old patterns"><b>417 Hz</b><small>Undoing</small><em>Change &amp; clearing patterns</em></button>
+          <button data-frequency="432" aria-label="432 hertz, Nature: alternative tuning associated with warmth"><b>432 Hz</b><small>Nature</small><em>Warm alternative tuning</em></button>
+          <button data-frequency="528" aria-label="528 hertz, Love: the traditional miracle tone"><b>528 Hz</b><small>Love</small><em>Traditional “miracle tone”</em></button>
+          <button data-frequency="639" aria-label="639 hertz, Connection: relationships and social harmony"><b>639 Hz</b><small>Connection</small><em>Relationships &amp; harmony</em></button>
+          <button data-frequency="741" aria-label="741 hertz, Awakening: clarity, intuition, and expression"><b>741 Hz</b><small>Awakening</small><em>Clarity &amp; expression</em></button>
+          <button data-frequency="852" aria-label="852 hertz, Intuition: inner strength and higher awareness"><b>852 Hz</b><small>Intuition</small><em>Inner strength &amp; awareness</em></button>
+          <button data-frequency="963" aria-label="963 hertz, Divine: oneness and higher consciousness"><b>963 Hz</b><small>Divine</small><em>Oneness &amp; consciousness</em></button>
+          <p>Descriptions reflect traditional and interpretive associations, not established medical effects.</p>
+        </div>
+        <div class="instrument-presets" aria-label="Instrument voice">
+          <span>VOICE</span>
+          <button class="active" data-instrument="pure">Pure</button><button data-instrument="piano">Piano</button><button data-instrument="guitar">Guitar</button><button data-instrument="flute">Flute</button>
+        </div>
+        <div class="plate-presets" aria-label="Calculated plate resonances">
+          <span>PLATE MODES</span>
+          <div id="plate-mode-buttons"></div>
+        </div>
+        <div class="plate-2-controls tone-plate-controls" id="plate-2-controls">
+          <div class="plate-toolbar-title"><p class="panel-label">PLATE 2.0</p><span class="plate-control-label">GRANULAR MEDIUM</span></div>
+          <div class="substance-grid" role="radiogroup" aria-label="Plate substance">
+            <button data-substance="salt" role="radio" aria-checked="false"><i></i>Salt</button>
+            <button class="active" data-substance="sand" role="radio" aria-checked="true"><i></i>Sand</button>
+            <button data-substance="iron" role="radio" aria-checked="false"><i></i>Iron</button>
+            <button data-substance="powder" role="radio" aria-checked="false"><i></i>Powder</button>
+          </div>
+          <button class="plate-action" id="plate-sweep" type="button"><span>↗</span><b>Sweep nearby modes</b><small>Slow scan with resonance locking</small></button>
+          <button class="plate-action" id="pattern-memory" type="button" aria-pressed="false"><span>◒</span><b>Pattern memory · off</b><small>New tone replaces immediately</small></button>
+          <button class="plate-action" id="lab-exposure" type="button" aria-pressed="false"><span>◐</span><b>Laboratory exposure</b><small>High-contrast particle field</small></button>
+        </div>
+      </section>
+
+      <details class="plate-lab" id="plate-lab">
+        <summary><span><small>PHYSICAL MODEL</small><b>Plate Lab</b></span><span class="lab-summary-copy">Change the instrument, not just the frequency</span><i>＋</i></summary>
+        <div class="plate-lab-body">
+          <div class="lab-intro">
+            <p class="panel-label">PLATE DEFINITION</p>
+            <h3>Build a different resonator.</h3>
+            <p>Material properties and geometry recalculate the modal frequencies. Edge models are idealized; a real experiment will also vary with fasteners, temperature, grain distribution, and transducer coupling.</p>
+            <button id="plate-reset" type="button">Reset calibrated plate</button>
+          </div>
+          <div class="lab-controls">
+            <label class="lab-select"><span>Material</span><select id="plate-material"><option value="aluminum">6061-T6 aluminum</option><option value="steel">Mild steel</option><option value="brass">Cartridge brass</option><option value="copper">Copper C110</option></select></label>
+            <label class="lab-select"><span>Mounting model</span><select id="plate-boundary"><option value="center">Center-driven · free edge</option><option value="simply">Simply supported perimeter</option><option value="clamped">Clamped perimeter · idealized</option><option value="free">Free edge · idealized</option></select></label>
+            <label class="lab-number"><span>Width</span><div><input id="plate-width" type="number" min="150" max="600" step="5" value="300"><small>mm</small></div></label>
+            <label class="lab-number"><span>Height</span><div><input id="plate-height" type="number" min="150" max="600" step="5" value="300"><small>mm</small></div></label>
+            <label class="lab-number"><span>Thickness</span><div><input id="plate-thickness" type="number" min="0.5" max="5" step="0.1" value="1.6"><small>mm</small></div></label>
+            <label class="lab-range"><span><b>Driver X</b><output id="plate-driver-x-output">50%</output></span><input id="plate-driver-x" type="range" min="5" max="95" step="1" value="50"></label>
+            <label class="lab-range"><span><b>Driver Y</b><output id="plate-driver-y-output">50%</output></span><input id="plate-driver-y" type="range" min="5" max="95" step="1" value="50"></label>
+            <label class="lab-range"><span><b>Damping · Q</b><output id="plate-quality-output">14</output></span><input id="plate-quality" type="range" min="5" max="40" step="1" value="14"></label>
+          </div>
+          <div class="lab-result">
+            <span>CURRENT RIG</span><b id="lab-rig-name">6061-T6 aluminum</b><p id="lab-rig-dimensions">300 × 300 × 1.6 mm</p><dl><div><dt>Young's modulus</dt><dd id="lab-young">68.3 GPa</dd></div><div><dt>Density</dt><dd id="lab-density">2710 kg/m³</dd></div><div><dt>First predicted mode</dt><dd id="lab-first-mode">85.7 Hz</dd></div></dl>
+          </div>
+        </div>
+      </details>
+
+      <div class="instrument">
+        <aside class="panel modes-panel">
+          <p class="panel-label">FORM</p>
+          <div class="mode-list" role="radiogroup" aria-label="Visualization form">
+            <button class="mode active" data-mode="plate" role="radio" aria-checked="true"><span class="mode-icon">▣</span><span>Physical plate<small id="plate-mode-summary">Al 6061-T6 · 300 × 300 × 1.6 mm</small></span></button>
+            <button class="mode" data-mode="rosette" role="radio" aria-checked="false"><span class="mode-icon">✺</span><span>Frequency glyph<small>Pitch geometry · timbre motion</small></span></button>
+            <button class="mode" data-mode="ripple" role="radio" aria-checked="false"><span class="mode-icon">≋</span><span>Liquid interference<small>Illuminated three-source ripple tank</small></span></button>
+          </div>
+          <div class="glyph-purpose" aria-live="polite"><b>HOW TO READ THE GLYPH</b><p>Change pitch to redraw its stable seal: petal count, rings, center and flow. Change instrument or waveform to animate that same identity.</p></div>
+          <div class="palette-block">
+            <p class="panel-label">MATERIAL LIGHT</p>
+            <div class="swatches" role="radiogroup" aria-label="Color palette">
+              <button class="swatch active" data-palette="titanium" aria-label="Titanium light palette" aria-checked="true"></button>
+              <button class="swatch" data-palette="copper" aria-label="Copper light palette" aria-checked="false"></button>
+              <button class="swatch" data-palette="cobalt" aria-label="Cobalt light palette" aria-checked="false"></button>
+            </div>
+          </div>
+        </aside>
+
+        <div class="visual-column">
+          <div class="canvas-shell plate-mode" id="canvas-shell">
+          <canvas id="visualizer" aria-label="Animated cymatic visualization of the active sound source"></canvas>
+          <div class="canvas-vignette" aria-hidden="true"></div>
+          <div class="frequency-readout"><span>DOMINANT</span><strong id="dominant-frequency">— Hz</strong><small id="modal-signature">AWAITING SIGNAL</small></div>
+          <div class="plate-telemetry" id="plate-telemetry" aria-live="polite">
+            <div><span>MODE</span><b id="telemetry-mode">—</b></div>
+            <div><span>PREDICTED</span><b id="telemetry-resonance">— Hz</b></div>
+            <div><span>DETUNING</span><b id="telemetry-detune">—</b></div>
+            <div><span>STATE</span><b id="telemetry-stage">IDLE</b></div>
+          </div>
+          <button class="expand-button" id="expand-button" type="button" aria-label="Enter fullscreen">⌗</button>
+          <div class="plate-spec" id="plate-spec" aria-hidden="false"><span id="plate-spec-state">CALIBRATED PLATE</span><b id="plate-spec-main">6061-T6 ALUMINUM · 300 × 300 × 1.6 MM</b><small id="plate-spec-detail">CENTER-DRIVEN · FREE EDGE · E 68.3 GPA · ρ 2710 KG/M³ · ν 0.33 · Q 14</small></div>
+          <div class="plate-zoom" id="plate-zoom" role="group" aria-label="Calibrated plate zoom controls" aria-hidden="false">
+            <button id="zoom-out" type="button" aria-label="Zoom out">−</button>
+            <button id="zoom-level" type="button" aria-label="Reset plate zoom, currently 100 percent">100%</button>
+            <button id="zoom-in" type="button" aria-label="Zoom in">+</button>
+          </div>
+            <div class="drop-message" id="drop-message">Drop sound to begin</div>
+          </div>
+        </div>
+
+        <aside class="panel controls-panel">
+          <p class="panel-label">TUNE</p>
+          <label class="range-control"><span><b>Symmetry</b><output id="symmetry-output">FIXED</output></span><input id="symmetry" type="range" min="3" max="16" step="1" value="8" disabled></label>
+          <label class="range-control"><span><b>Sensitivity</b><output id="sensitivity-output">70%</output></span><input id="sensitivity" type="range" min="20" max="120" step="1" value="70"></label>
+          <label class="range-control"><span><b>Persistence</b><output id="persistence-output">62%</output></span><input id="persistence" type="range" min="10" max="95" step="1" value="62"></label>
+          <div class="stats">
+            <div><span>LOW</span><i><b id="low-meter"></b></i></div>
+            <div><span>MID</span><i><b id="mid-meter"></b></i></div>
+            <div><span>HIGH</span><i><b id="high-meter"></b></i></div>
+          </div>
+          <button class="export-button" id="export-button" type="button" disabled>Export still frame <span>↓</span></button>
+        </aside>
+      </div>
+
+      <div class="transport">
+        <button class="transport-play" id="play-button" type="button" aria-label="Play" disabled>▶</button>
+        <span class="time" id="current-time">00:00</span>
+        <input id="timeline" class="timeline" type="range" min="0" max="1000" value="0" aria-label="Playback position" disabled>
+        <span class="time" id="total-time">00:00</span>
+        <button class="replace-button" id="replace-button" type="button">Replace sound</button>
+      </div>
+    </section>
+
+    <section class="manifesto">
+      <p class="eyebrow">THE IDEA</p>
+      <p class="manifesto-copy">Cymatics makes the invisible visible. When matter is excited by sound, it settles into patterns—each frequency revealing a different geometry. This instrument is a digital interpretation: not a scientific simulation, but a responsive portrait of your sound.</p>
+      <div class="steps">
+        <div><span>01</span><h3>Listen</h3><p>The browser reads the frequency spectrum in real time.</p></div>
+        <div><span>02</span><h3>Translate</h3><p>Pitch, energy, and timbre bend the geometry.</p></div>
+        <div><span>03</span><h3>Reveal</h3><p>A unique, evolving form appears from your sound.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer><span>CYMATICA / 2026</span><span>AN EXPERIMENT IN SEEING SOUND</span></footer>
+  <script src="app.js?v=20261117-auto-tone"></script>
+</body>
+</html>
