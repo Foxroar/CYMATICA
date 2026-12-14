@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261117-ten-frequencies">
+  <link rel="stylesheet" href="styles.css?v=geometry-transfer.1">
 </head>
 <body>
   <div class="grain" aria-hidden="true"></div>
@@ -202,6 +202,13 @@
             <div><span>HIGH</span><i><b id="high-meter"></b></i></div>
           </div>
           <button class="export-button" id="export-button" type="button" disabled>Export still frame <span>↓</span></button>
+          <fieldset id="vector-transfer" hidden>
+            <legend>Editable plate for Forma Sacra</legend>
+            <p>Exports the steady pattern at the Tone Lab frequency, not an audio recording or particle frame.</p>
+            <label>Drawing width (mm) <input id="vector-width" type="number" min=".01" max="10000" step="any" value="50.8"></label>
+            <button class="export-button" id="export-geometry" type="button">Download .cymatica <span>↓</span></button>
+            <p id="export-geometry-status" role="status"></p>
+          </fieldset>
         </aside>
       </div>
 
@@ -225,6 +232,7 @@
     </section>
   </main>
   <footer><span>CYMATICA / 2026</span><span>AN EXPERIMENT IN SEEING SOUND</span></footer>
-  <script src="app.js?v=20261117-auto-tone"></script>
+  <script src="vector-export.js?v=1"></script>
+  <script src="app.js?v=geometry-transfer.1"></script>
 </body>
 </html>

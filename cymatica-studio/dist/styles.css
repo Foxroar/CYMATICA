@@ -72,3 +72,9 @@ input[type=range]{background:linear-gradient(to right,var(--moss) 0,var(--moss) 
 .tone-lab .note-presets>p{grid-column:1/-1;margin:1px 0 0;color:#606b75;font:300 6px/1.5 var(--mono);letter-spacing:.035em}
 @media(max-width:900px){.tone-lab .note-presets{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.tone-lab .note-presets{display:grid;margin:0 0 24px}.tone-lab .note-presets>span{width:auto}.tone-lab .note-presets button{min-height:60px}}
+
+#vector-transfer { margin: 1rem 0 0; min-width: 0; border: 1px solid #667883; border-radius: 10px; padding: .8rem; }
+#vector-transfer[hidden] { display: none; }
+#vector-transfer p { font-size: .85rem; line-height: 1.38; margin: .4rem 0; }
+#vector-transfer label { display: grid; gap: .3rem; margin-bottom: .6rem; }
+#vector-width { font-size: 16px; color: inherit; background: #141d27; border: 1px solid #667883; border-radius: 6px; padding: .4rem; width: 100%; }

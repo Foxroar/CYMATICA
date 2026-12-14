@@ -1,0 +1,16 @@
+const assert = require('node:assert/strict');
+require('../cymatica-studio/dist/vector-export.js');
+const p={materialKey:'aluminum',boundary:'center',width:.3,height:.2,thickness:.0016,driverX:.5,driverY:.5,quality:14};
+const trace=(hz,w=50.8)=>CymaticaVectorExport.snapshot(hz,p,w,(x,y)=>x+.3*y-hz/2000);
+const a=trace(440), b=trace(528);
+assert.equal(a.version,2);
+assert.equal(a.geometry.unit,'mm');
+assert.equal(a.geometry.width,50.8);
+assert.deepEqual(a.plate,p);
+assert.deepEqual(a.geometry.paths[0],{closed:true,points:[[-.5,-.3333333],[.5,-.3333333],[.5,.3333333],[-.5,.3333333]]});
+assert.ok(a.geometry.paths.length>1);
+assert.notDeepEqual(a.geometry.paths[1],b.geometry.paths[1]);
+assert.deepEqual(a,trace(440));
+assert.throws(()=>trace(440,0));
+assert.throws(()=>trace(440,Infinity));
+console.log('Deterministic rectangular frame, units, paths, provenance and width validation passed.');
